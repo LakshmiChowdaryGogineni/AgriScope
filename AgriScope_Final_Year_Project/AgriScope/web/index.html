@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriScope · Precision Agriculture</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="shell brand"><strong>AgriScope</strong><span>Precision agriculture</span></div></header>
+<main class="shell">
+  <section class="hero">
+    <div><p class="eyebrow" id="source">MODEL WORKSPACE</p><h1>Field planning dashboard</h1>
+    <p>Compare crop suitability, estimate harvest, and explore water and profit scenarios.</p></div>
+  </section>
+  <nav aria-label="Dashboard sections">
+    <button data-view="planner" aria-pressed="true">Field planner</button>
+    <button data-view="sensors" aria-pressed="false">Sensor data</button>
+    <button data-view="leaf" aria-pressed="false">Leaf screening</button>
+    <button data-view="history" aria-pressed="false">Saved analyses</button>
+    <button data-view="metrics" aria-pressed="false">Model evaluation</button>
+  </nav>
+  <section id="planner" class="view layout">
+    <form id="field" class="card">
+      <h2>Field inputs</h2>
+      <div class="fields" id="field-inputs"></div>
+      <details><summary>Water and price assumptions</summary><div class="fields" id="scenario-inputs"></div></details>
+      <div class="actions"><button class="primary" type="submit">Analyze field</button><button type="reset">Reset inputs</button></div>
+      <p id="field-status" class="status" role="status"></p>
+    </form>
+    <section class="card results">
+      <h2>Field analysis</h2>
+      <div id="summary" aria-live="polite"><p>Enter your field details to see results.</p></div>
+      <form id="save" hidden>
+        <label>Field name<input name="name" maxlength="80" required></label>
+        <button type="submit">Save analysis</button><p id="save-status" class="status" role="status"></p>
+      </form>
+    </section>
+  </section>
+  <section id="sensors" class="view card" hidden>
+    <h2>Sensor readings</h2>
+    <p>Import a CSV, review moisture over time, and apply the latest readings to the planner.</p>
+    <p><a href="sample_sensors.csv" download>Download sample CSV</a></p>
+    <form id="sensor-form" class="actions"><label>Sensor CSV<input type="file" accept=".csv,text/csv" required></label><button type="submit">Import readings</button></form>
+    <div id="sensor-result" aria-live="polite"></div>
+  </section>
+  <section id="leaf" class="view card" hidden>
+    <h2>Leaf color screening</h2>
+    <p>Use a close-up on a plain neutral background. Color fractions help document visible symptoms. Disease identification requires field diagnosis.</p>
+    <p><a href="sample_leaf.png" download>Download illustrated sample</a></p>
+    <form id="leaf-form" class="actions"><label>Leaf image<input type="file" accept="image/jpeg,image/png,image/webp" required></label><button type="submit">Screen image</button></form>
+    <div id="leaf-result" aria-live="polite"></div>
+  </section>
+  <section id="history" class="view card" hidden>
+    <div class="heading"><h2>Saved analyses</h2><button id="export" disabled>Export CSV</button></div>
+    <div id="history-result" aria-live="polite"></div>
+  </section>
+  <section id="metrics" class="view card" hidden>
+    <h2>Model evaluation</h2><div id="metrics-result"></div>
+  </section>
+</main>
+</body>
+</html>

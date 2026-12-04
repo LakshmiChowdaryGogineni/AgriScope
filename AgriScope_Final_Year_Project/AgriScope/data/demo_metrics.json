@@ -1,0 +1,22 @@
+{
+  "source": "Synthetic demo",
+  "records": 1080,
+  "training_fields": 135,
+  "calibration_fields": 22,
+  "test_fields": 23,
+  "test_rows": 138,
+  "mae": 0.6907353673921022,
+  "rmse": 1.3862845770326095,
+  "r2": 0.9605195443551899,
+  "baseline_mae": 3.976528985507247,
+  "interval_test_coverage": 0.9057971014492754,
+  "per_crop_mae": {
+    "Chickpea": 0.19679641390312586,
+    "Cotton": 0.1569120772836262,
+    "Groundnut": 0.29204978911688145,
+    "Maize": 0.6074432556352664,
+    "Rice": 0.5048815690388516,
+    "Tomato": 2.386329099374861
+  }
+}
+
